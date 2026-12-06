@@ -6,17 +6,16 @@ import { Users, Globe, Target, Eye, Landmark, Building2 } from 'lucide-react';
 import type { Dict } from '@/i18n';
 import { useLang } from '@/i18n/useLang';
 
-type RoleKey = keyof Dict['about']['founders']['roles'];
+type RoleKey = keyof Dict['about']['board']['roles'];
 
-// Sıralama, yönetim kurulu listesindeki üye numaralarını (01–07) izler.
-const boardMembers: { name: string; role: RoleKey; year: string }[] = [
-  { name: 'Haktan Badalı', role: 'president', year: "HKFL '22" },
-  { name: 'Arif Burhan Kahya', role: 'vpOrganization', year: "HKFL '22" },
-  { name: 'Oğuzhan Yazar', role: 'vpFinance', year: "HKFL '24" },
-  { name: 'Mustafa Sayar', role: 'secretary', year: "HKFL '24" },
-  { name: 'Mustafa Çil', role: 'alumniRelations', year: "HKFL '22" },
-  { name: 'Berke Yardımcı', role: 'media', year: "HKFL '22" },
-  { name: 'Bahadır Yılmaz', role: 'studentRelations', year: "HKFL '24" },
+// 28.11.2026 1. Olağan Genel Kurul'da seçilen yönetim kurulu, görev sırasıyla.
+// LinkedIn adreslerindeki Türkçe karakterler yüzde kodlu (ı → %C4%B1, ç → %C3%A7).
+const boardMembers: { name: string; role: RoleKey; linkedin: string }[] = [
+  { name: 'M. Haktan Badalı', role: 'president', linkedin: 'https://www.linkedin.com/in/haktan-badal%C4%B1-04ab16256' },
+  { name: 'Arif Burhan Kahya', role: 'vicePresident', linkedin: 'https://www.linkedin.com/in/arif-burhan-kahya-ba4971265' },
+  { name: 'Oğuzhan Yazar', role: 'vicePresident', linkedin: 'https://www.linkedin.com/in/oguzhanyazar' },
+  { name: 'Mustafa Sayar', role: 'secretary', linkedin: 'https://www.linkedin.com/in/mustafa-sayar-977778337' },
+  { name: 'Mustafa Çil', role: 'boardMember', linkedin: 'https://www.linkedin.com/in/mustafa-%C3%A7il-9bb959307' },
 ];
 
 // Sıra, sözlükteki `about.photos` listesiyle birebir eşleşir.
@@ -225,10 +224,10 @@ export default function HakkimizdaClient() {
             className="text-center mb-14"
           >
             <h2 className="font-display text-4xl font-bold text-white">
-              {a.founders.title}
+              {a.board.title}
             </h2>
             <p className="text-gray-400 mt-3 max-w-xl mx-auto">
-              {a.founders.text}
+              {a.board.text}
             </p>
           </motion.div>
           <motion.div
@@ -236,7 +235,7 @@ export default function HakkimizdaClient() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={containerVariants}
-            className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+            className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
           >
             {boardMembers.map((member) => (
               <motion.div
@@ -250,14 +249,23 @@ export default function HakkimizdaClient() {
                 }}
               >
                 <h3 className="font-semibold text-white mb-1.5 leading-snug text-base sm:text-lg">{member.name}</h3>
-                <p className="text-gray-400 text-sm leading-snug mb-4">{a.founders.roles[member.role]}</p>
-                {/* mt-auto: gorevler farkli uzunlukta, rozetler yine de ayni hizada dursun */}
-                <span
-                  className="inline-block self-start mt-auto text-xs font-bold tracking-wider px-2.5 py-0.5 rounded-md"
-                  style={{ background: 'rgba(255,255,255,0.08)', color: '#ffffff' }}
+                <p className="text-gray-400 text-sm leading-snug mb-4">{a.board.roles[member.role]}</p>
+                {/* mt-auto: gorevler farkli uzunlukta, baglantilar yine de ayni hizada dursun */}
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${member.name} – ${a.board.linkedin}`}
+                  className="inline-flex items-center gap-1.5 self-start mt-auto text-xs font-bold tracking-wider px-2.5 py-1 rounded-md text-white transition-colors hover:bg-white/20"
+                  style={{ background: 'rgba(255,255,255,0.08)' }}
                 >
-                  {member.year}
-                </span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  {a.board.linkedin}
+                </a>
               </motion.div>
             ))}
           </motion.div>

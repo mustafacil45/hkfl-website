@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CalendarDays, Clock, MapPin, ExternalLink, ListOrdered } from 'lucide-react';
+import { CalendarDays, Clock, MapPin, ExternalLink, ListOrdered, Users } from 'lucide-react';
 import { useLang } from '@/i18n/useLang';
 import type { Announcement } from '@/i18n';
 
@@ -70,9 +70,10 @@ function AnnouncementCard({
   labels: { date: string; time: string; address: string; agenda: string; published: string; directions: string; posterOpen: string };
   published: string;
 }) {
-  const { details, poster } = item;
-  const mapHref = details
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(details.mapQuery ?? details.address)}`
+  const { details } = item;
+  const posters = [...(item.poster ? [item.poster] : []), ...(item.posters ?? [])];
+  const mapHref = details?.mapQuery
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(details.mapQuery)}`
     : null;
 
   return (
@@ -84,7 +85,7 @@ function AnnouncementCard({
       className="scroll-mt-28 bg-slate-50 border border-slate-100 rounded-3xl p-6 sm:p-10 shadow-sm"
       aria-labelledby={`${item.id}-title`}
     >
-      <div className={poster ? 'grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_300px]' : ''}>
+      <div className={posters.length ? 'grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_300px]' : ''}>
         <div className="min-w-0">
           {/* Etiket + yayın tarihi */}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
@@ -160,6 +161,22 @@ function AnnouncementCard({
             </p>
           ))}
 
+          {item.boards?.map((board) => (
+            <div key={board.title} className="mb-6">
+              <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0f2342] mb-3">
+                <Users size={16} /> {board.title}
+              </h3>
+              <dl className="divide-y divide-slate-100 rounded-xl border border-slate-100 bg-white">
+                {board.members.map((m) => (
+                  <div key={m.name} className="flex flex-col gap-0.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <dt className="font-semibold text-gray-900">{m.name}</dt>
+                    <dd className="text-sm text-gray-600 sm:text-right">{m.role}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+
           {item.closing && (
             <div className="mt-6 space-y-1 text-gray-700">
               {item.closing.map((line, n) => (
@@ -171,25 +188,30 @@ function AnnouncementCard({
           )}
         </div>
 
-        {poster && (
-          <a
-            href={poster.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={labels.posterOpen}
-            title={labels.posterOpen}
-            className="group block self-start max-w-sm mx-auto w-full lg:max-w-none"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={poster.src}
-              alt={poster.alt}
-              width={poster.width}
-              height={poster.height}
-              loading="lazy"
-              className="w-full h-auto rounded-2xl border border-slate-200 shadow-md transition-transform duration-300 group-hover:scale-[1.01]"
-            />
-          </a>
+        {posters.length > 0 && (
+          <div className="self-start max-w-sm mx-auto w-full lg:max-w-none space-y-6">
+            {posters.map((poster) => (
+              <a
+                key={poster.src}
+                href={poster.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={labels.posterOpen}
+                title={labels.posterOpen}
+                className="group block"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={poster.src}
+                  alt={poster.alt}
+                  width={poster.width}
+                  height={poster.height}
+                  loading="lazy"
+                  className="w-full h-auto rounded-2xl border border-slate-200 shadow-md transition-transform duration-300 group-hover:scale-[1.01]"
+                />
+              </a>
+            ))}
+          </div>
         )}
       </div>
     </motion.article>

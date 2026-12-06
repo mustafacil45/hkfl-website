@@ -41,7 +41,7 @@ export const en: Dict = {
     items: [
       {
         q: 'Who can become a member?',
-        a: 'Graduates of Halil Kale Science High School, as well as anyone who studied at the school for at least one academic year, are eligible to join the association. Teachers and staff who have served at Halil Kale Science High School may also become honorary members. Full membership terms will be published on this page once applications open.',
+        a: 'Graduates of Halil Kale Science High School, as well as anyone who studied at the school for at least one academic year, are eligible to join the association. Teachers and staff who have served at Halil Kale Science High School may also become honorary members.',
       },
       {
         q: 'How do I apply for membership?',
@@ -133,17 +133,15 @@ export const en: Dict = {
       { alt: 'Artificial-turf football pitch in the school grounds' },
       { alt: 'School grounds with basketball hoop and flagpole' },
     ],
-    founders: {
-      title: 'Founders',
-      text: 'The founding members who led the establishment of our association.',
+    board: {
+      title: 'Board of Directors',
+      text: 'Our Board of Directors, elected at our 1st Ordinary General Assembly on 28 November 2026.',
+      linkedin: 'LinkedIn',
       roles: {
         president: 'President',
-        vpOrganization: 'Vice President - Organization',
-        vpFinance: 'Vice President - Finance',
-        secretary: 'General Secretary',
-        alumniRelations: 'Alumni Relations',
-        media: 'Media & Communications',
-        studentRelations: 'Student Relations',
+        vicePresident: 'Vice President',
+        secretary: 'Secretary General',
+        boardMember: 'Board Member',
       },
     },
   },
@@ -293,6 +291,72 @@ export const en: Dict = {
           alt: "Let's Meet in Istanbul poster (in Turkish): Saturday 28 November 2026, 19:00, MissisiPi Pub Beşiktaş",
           width: 1280,
           height: 1600,
+        },
+      },
+      {
+        id: 'secim-sonuclari-2026',
+        published: '2026-11-28',
+        tag: 'General Assembly',
+        title: 'Our New Boards Have Been Elected',
+        paragraphs: [
+          'The members of our association\'s governing bodies were elected at our 1st Ordinary General Assembly held on 28 November 2026.',
+          'We wish all elected members every success in the new term.',
+        ],
+        boards: [
+          {
+            title: 'Board of Directors',
+            members: [
+              { name: 'M. Haktan Badalı', role: 'President' },
+              { name: 'Arif Burhan Kahya', role: 'Vice President' },
+              { name: 'Oğuzhan Yazar', role: 'Vice President' },
+              { name: 'Mustafa Sayar', role: 'Secretary General' },
+              { name: 'Mustafa Çil', role: 'Board Member' },
+            ],
+          },
+          {
+            title: 'Audit Board',
+            members: [
+              { name: 'Fatih Atila', role: 'Chair of the Audit Board' },
+              { name: 'Kılıç Ali Kalenderoğlu', role: 'Audit Board Member' },
+              { name: 'Burak Atlı', role: 'Audit Board Member' },
+            ],
+          },
+        ],
+        posters: [
+          {
+            src: '/images/duyurular/yonetim-kurulu-2026.jpg',
+            alt: 'Board of Directors poster (in Turkish): M. Haktan Badalı (President), Arif Burhan Kahya and Oğuzhan Yazar (Vice Presidents), Mustafa Sayar (Secretary General), Mustafa Çil (Board Member)',
+            width: 1280,
+            height: 1600,
+          },
+          {
+            src: '/images/duyurular/denetim-kurulu-2026.jpg',
+            alt: 'Audit Board poster (in Turkish): Fatih Atila (Chair), Kılıç Ali Kalenderoğlu and Burak Atlı (Members)',
+            width: 1280,
+            height: 1600,
+          },
+        ],
+      },
+      {
+        id: 'izmir-bulusma-2026',
+        published: '2026-12-07',
+        tag: 'Meet-up',
+        title: "Let's Meet in İzmir",
+        details: {
+          date: 'Saturday, 12 December 2026',
+          time: '19:00',
+          address: 'İzmir',
+        },
+        paragraphs: [
+          "On Saturday, 12 December at 19:00, we're getting together in İzmir for a friendly alumni meet-up.",
+          "We'd love to see all alumni who are available there.",
+        ],
+        note: '*The venue will be shared in our WhatsApp groups.',
+        poster: {
+          src: '/images/duyurular/izmir-bulusma-2026.jpg',
+          alt: "Let's Meet in İzmir poster (in Turkish): Saturday 12 December 2026, 19:00, İzmir",
+          width: 1638,
+          height: 2048,
         },
       },
     ],

@@ -25,13 +25,25 @@ export interface Announcement {
   tag: string;
   title: string;
   /** Toplantı/etkinlik bilgileri (tarih, saat, adres). */
+  /** mapQuery verilmezse "Yol tarifi" bağlantısı gösterilmez (ör. mekan henüz açıklanmadıysa). */
   details?: { date: string; time: string; venue?: string; address: string; mapQuery?: string };
   note?: string;
   agenda?: string[];
   paragraphs?: string[];
   /** Kapanış satırları: davet cümlesi, "Saygılarımızla," ve imza. */
   closing?: string[];
-  poster?: { src: string; alt: string; width: number; height: number };
+  /** Seçim sonuçları gibi isim–görev listeleri; her kurul ayrı başlıkla gösterilir. */
+  boards?: { title: string; members: { name: string; role: string }[] }[];
+  poster?: Poster;
+  /** Birden fazla afiş varsa; poster ile birlikte verilirse poster önce gösterilir. */
+  posters?: Poster[];
+}
+
+export interface Poster {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 const GOOGLE_FORM_URL =
@@ -75,7 +87,7 @@ export const tr = {
     items: [
       {
         q: 'Derneğe kimler üye olabilir?',
-        a: "Halil Kale Fen Lisesi mezunları ile okulumuzda en az bir eğitim-öğretim yılı okumuş olanlar derneğimize üye olabilir. Ayrıca Halil Kale Fen Lisesi'nde görev yapmış öğretmenlerimiz ve emekçilerimiz onursal üye olabilirler. Üyelik koşullarına ilişkin ayrıntılar, başvurular açıldığında bu sayfada paylaşılacaktır.",
+        a: "Halil Kale Fen Lisesi mezunları ile okulumuzda en az bir eğitim-öğretim yılı okumuş olanlar derneğimize üye olabilir. Ayrıca Halil Kale Fen Lisesi'nde görev yapmış öğretmenlerimiz ve emekçilerimiz onursal üye olabilirler.",
       },
       {
         q: 'Üyelik başvurusu nasıl yapılır?',
@@ -167,17 +179,15 @@ export const tr = {
       { alt: 'Okul bahçesindeki halı saha' },
       { alt: 'Okul bahçesi, basketbol potası ve bayrak direği' },
     ],
-    founders: {
-      title: 'Kurucular',
-      text: 'Derneğimizin kuruluşuna öncülük eden kurucu üyelerimiz.',
+    board: {
+      title: 'Yönetim Kurulu',
+      text: '28.11.2026 tarihli 1. Olağan Genel Kurulumuzda seçilen yönetim kurulumuz.',
+      linkedin: 'LinkedIn',
       roles: {
         president: 'Başkan',
-        vpOrganization: 'Başkanvekili - Organizasyon Sorumlusu',
-        vpFinance: 'Başkanvekili - Mali İşler Sorumlusu',
+        vicePresident: 'Başkanvekili',
         secretary: 'Genel Sekreter',
-        alumniRelations: 'Mezun İlişkileri Sorumlusu',
-        media: 'Medya ve Tanıtım Sorumlusu',
-        studentRelations: 'Öğrenci İlişkileri Sorumlusu',
+        boardMember: 'Yönetim Kurulu Üyesi',
       },
     },
   },
@@ -301,6 +311,72 @@ export const tr = {
           alt: "İstanbul'da Buluşuyoruz afişi: 28 Kasım 2026 Cumartesi, saat 19.00, MissisiPi Pub Beşiktaş",
           width: 1280,
           height: 1600,
+        },
+      },
+      {
+        id: 'secim-sonuclari-2026',
+        published: '2026-11-28',
+        tag: 'Genel Kurul',
+        title: 'Dernek Organlarımız Seçildi',
+        paragraphs: [
+          '28.11.2026 tarihinde gerçekleştirilen 1. Olağan Genel Kurulumuzda dernek organlarımızın seçimi yapılmıştır.',
+          'Seçilen üyelerimize yeni dönemde başarılar dileriz.',
+        ],
+        boards: [
+          {
+            title: 'Yönetim Kurulu',
+            members: [
+              { name: 'M. Haktan Badalı', role: 'Başkan' },
+              { name: 'Arif Burhan Kahya', role: 'Başkanvekili' },
+              { name: 'Oğuzhan Yazar', role: 'Başkanvekili' },
+              { name: 'Mustafa Sayar', role: 'Genel Sekreter' },
+              { name: 'Mustafa Çil', role: 'Yönetim Kurulu Üyesi' },
+            ],
+          },
+          {
+            title: 'Denetim Kurulu',
+            members: [
+              { name: 'Fatih Atila', role: 'Denetim Kurulu Başkanı' },
+              { name: 'Kılıç Ali Kalenderoğlu', role: 'Denetim Kurulu Üyesi' },
+              { name: 'Burak Atlı', role: 'Denetim Kurulu Üyesi' },
+            ],
+          },
+        ],
+        posters: [
+          {
+            src: '/images/duyurular/yonetim-kurulu-2026.jpg',
+            alt: 'Yönetim Kurulumuz afişi: M. Haktan Badalı (Başkan), Arif Burhan Kahya ve Oğuzhan Yazar (Başkanvekili), Mustafa Sayar (Genel Sekreter), Mustafa Çil (Yönetim Kurulu Üyesi)',
+            width: 1280,
+            height: 1600,
+          },
+          {
+            src: '/images/duyurular/denetim-kurulu-2026.jpg',
+            alt: 'Denetim Kurulumuz afişi: Fatih Atila (Denetim Kurulu Başkanı), Kılıç Ali Kalenderoğlu ve Burak Atlı (Denetim Kurulu Üyesi)',
+            width: 1280,
+            height: 1600,
+          },
+        ],
+      },
+      {
+        id: 'izmir-bulusma-2026',
+        published: '2026-12-07',
+        tag: 'Buluşma',
+        title: "İzmir'de Buluşuyoruz",
+        details: {
+          date: '12.12.2026 Cumartesi',
+          time: '19.00',
+          address: 'İzmir',
+        },
+        paragraphs: [
+          "12 Aralık Cumartesi günü saat 19.00'da İzmir'de keyifli bir mezun buluşmasında bir araya geliyoruz.",
+          'Müsait olan tüm mezunlarımızı aramızda görmek isteriz.',
+        ],
+        note: '*Mekan bilgisi WhatsApp gruplarımızdan paylaşılacaktır.',
+        poster: {
+          src: '/images/duyurular/izmir-bulusma-2026.jpg',
+          alt: "İzmir'de Buluşuyoruz afişi: 12 Aralık 2026 Cumartesi, saat 19.00, İzmir",
+          width: 1638,
+          height: 2048,
         },
       },
     ] as Announcement[],
