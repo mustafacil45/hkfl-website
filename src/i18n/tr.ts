@@ -181,7 +181,6 @@ export const tr = {
     ],
     board: {
       title: 'Yönetim Kurulu',
-      text: '28.11.2026 tarihli 1. Olağan Genel Kurulumuzda seçilen yönetim kurulumuz.',
       linkedin: 'LinkedIn',
       roles: {
         president: 'Başkan',

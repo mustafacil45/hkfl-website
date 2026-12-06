@@ -135,7 +135,6 @@ export const en: Dict = {
     ],
     board: {
       title: 'Board of Directors',
-      text: 'Our Board of Directors, elected at our 1st Ordinary General Assembly on 28 November 2026.',
       linkedin: 'LinkedIn',
       roles: {
         president: 'President',

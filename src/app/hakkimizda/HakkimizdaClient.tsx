@@ -226,9 +226,6 @@ export default function HakkimizdaClient() {
             <h2 className="font-display text-4xl font-bold text-white">
               {a.board.title}
             </h2>
-            <p className="text-gray-400 mt-3 max-w-xl mx-auto">
-              {a.board.text}
-            </p>
           </motion.div>
           <motion.div
             initial="hidden"
@@ -256,15 +253,15 @@ export default function HakkimizdaClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${member.name} – ${a.board.linkedin}`}
-                  className="inline-flex items-center gap-1.5 self-start mt-auto text-xs font-bold tracking-wider px-2.5 py-1 rounded-md text-white transition-colors hover:bg-white/20"
+                  title={a.board.linkedin}
+                  className="inline-flex h-8 w-8 items-center justify-center self-start mt-auto rounded-md text-white transition-colors hover:bg-white/20"
                   style={{ background: 'rgba(255,255,255,0.08)' }}
                 >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                     <rect width="4" height="12" x="2" y="9" />
                     <circle cx="4" cy="4" r="2" />
                   </svg>
-                  {a.board.linkedin}
                 </a>
               </motion.div>
             ))}
