@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe } from 'lucide-react';
 import { useLang } from '@/i18n/useLang';
 
 const SocialLinks = [
@@ -110,6 +110,17 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="text-white mt-0.5 flex-shrink-0" />
                 <span className="text-gray-400 text-sm">{t.footer.address[0]}<br />{t.footer.address[1]}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Globe size={16} className="text-white flex-shrink-0" />
+                <a
+                  href="https://halilkalefenlisesi.meb.k12.tr/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 text-sm hover:text-white transition-colors break-all"
+                >
+                  halilkalefenlisesi.meb.k12.tr
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={16} className="text-white flex-shrink-0" />

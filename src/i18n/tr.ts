@@ -184,7 +184,7 @@ export const tr = {
       linkedin: 'LinkedIn',
       roles: {
         president: 'Başkan',
-        vicePresident: 'Başkanvekili',
+        vicePresident: 'Başkan Vekili',
         secretary: 'Genel Sekreter',
         boardMember: 'Yönetim Kurulu Üyesi',
       },
@@ -326,8 +326,8 @@ export const tr = {
             title: 'Yönetim Kurulu',
             members: [
               { name: 'M. Haktan Badalı', role: 'Başkan' },
-              { name: 'Arif Burhan Kahya', role: 'Başkanvekili' },
-              { name: 'Oğuzhan Yazar', role: 'Başkanvekili' },
+              { name: 'Arif Burhan Kahya', role: 'Başkan Vekili' },
+              { name: 'Oğuzhan Yazar', role: 'Başkan Vekili' },
               { name: 'Mustafa Sayar', role: 'Genel Sekreter' },
               { name: 'Mustafa Çil', role: 'Yönetim Kurulu Üyesi' },
             ],
@@ -344,7 +344,7 @@ export const tr = {
         posters: [
           {
             src: '/images/duyurular/yonetim-kurulu-2026.jpg',
-            alt: 'Yönetim Kurulumuz afişi: M. Haktan Badalı (Başkan), Arif Burhan Kahya ve Oğuzhan Yazar (Başkanvekili), Mustafa Sayar (Genel Sekreter), Mustafa Çil (Yönetim Kurulu Üyesi)',
+            alt: 'Yönetim Kurulumuz afişi: M. Haktan Badalı (Başkan), Arif Burhan Kahya ve Oğuzhan Yazar (Başkan Vekili), Mustafa Sayar (Genel Sekreter), Mustafa Çil (Yönetim Kurulu Üyesi)',
             width: 1280,
             height: 1600,
           },
