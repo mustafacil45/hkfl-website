@@ -62,8 +62,7 @@ export const tr = {
     announcements: 'Duyurular',
     map: 'Mezun Haritası',
     contact: 'İletişim',
-    faq: 'SSS',
-    join: 'Üye Ol',
+    join: 'Katıl',
     menuToggle: 'Menüyü aç/kapat',
     language: 'Dil',
   },
@@ -138,7 +137,6 @@ export const tr = {
     cta: {
       title: 'Bize Katıl',
       text: 'Geleceğimizi hep birlikte inşa edelim.',
-      button: 'Üye Ol',
     },
   },
 
@@ -395,6 +393,70 @@ export const tr = {
       'Ekteki aydınlatma metnini göndermenize gerek yok, ıslak imzalı üyelik formu yeterli olacaktır.',
       'İmzalı belgenin aslını saklamanızı rica ederiz.',
     ],
+  },
+
+  join: {
+    hero: {
+      label: 'Katıl',
+      title: 'Bize Katıl',
+      text: 'Derneğimize üye olabilir ya da Kariyer Mentörlüğü Programımıza mentör veya menti olarak başvurabilirsiniz.',
+    },
+    options: {
+      membership: {
+        title: 'Üye Ol',
+        text: 'Derneğimize üye olarak mezun ağımızın bir parçası olun.',
+        button: 'Üyelik Sayfasına Git',
+      },
+      mentor: {
+        title: 'Mentör Ol',
+        text: 'Deneyimlerinizi paylaşın, genç mezunlarımızın kariyer yolculuğuna rehberlik edin.',
+        button: 'Mentör Başvurusu',
+      },
+      mentee: {
+        title: 'Menti Ol',
+        text: 'Alanında deneyimli mezunlarımızdan kariyerinizle ilgili destek alın.',
+        button: 'Menti Başvurusu',
+      },
+    },
+    form: {
+      titles: { mentor: 'Mentör Başvuru Formu', mentee: 'Menti Başvuru Formu' },
+      subtitle: 'Kariyer Mentörlüğü Programı',
+      firstName: 'Ad',
+      lastName: 'Soyad',
+      phone: 'Telefon',
+      phonePlaceholder: '05XX XXX XX XX',
+      phoneInvalid: 'Lütfen geçerli bir telefon numarası girin.',
+      email: 'E-posta',
+      emailPlaceholder: 'ornek@eposta.com',
+      gradYear: 'HKFL Mezuniyet Yılı',
+      gradYearPlaceholder: 'Seçiniz',
+      university: 'Üniversite',
+      universityPlaceholder: 'Üniversiteniz',
+      department: 'Bölüm',
+      departmentPlaceholder: 'Bölümünüz',
+      lastQuestion: {
+        mentor: 'Eşleştiğiniz mentiye neler katabilirsiniz?',
+        mentee: 'Programdan beklentileriniz nelerdir?',
+      },
+      lastQuestionPlaceholder: {
+        mentor: 'Deneyimleriniz, uzmanlık alanlarınız ve sunabileceğiniz destek…',
+        mentee: 'Hangi konularda destek almak istediğinizi kısaca anlatın…',
+      },
+      kvkkTitle: 'Kişisel Verilerin Korunması',
+      kvkkHint: 'Başvurmadan önce lütfen Aydınlatma Metni ve Açık Rıza Beyanını okuyun.',
+      kvkkShow: 'Aydınlatma Metni ve Açık Rıza Beyanını Görüntüle',
+      kvkkHide: 'Metni Gizle',
+      consentNotice: 'Kariyer Mentörlüğü Programı Kişisel Verilerin Korunması Aydınlatma Metni’ni okudum ve anladım.',
+      consentExplicit: 'Açık Rıza Beyanı’nı okudum; kişisel verilerimin beyanda belirtilen kapsamda işlenmesine ve paylaşılmasına açık rıza veriyorum.',
+      required: 'Zorunlu alan',
+      submit: 'Gönder',
+      sending: 'Gönderiliyor...',
+      successTitle: 'Başvurunuz alındı!',
+      successText: 'İlginiz için teşekkür ederiz. Eşleştirme süreci hakkında sizinle iletişime geçeceğiz.',
+      newApplication: 'Yeni Başvuru',
+      error: 'Başvurunuz gönderilemedi. Lütfen daha sonra tekrar deneyin.',
+      langNote: '',
+    },
   },
 
   privacy: {

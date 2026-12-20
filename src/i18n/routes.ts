@@ -14,6 +14,7 @@ export const routes = {
   announcements: { tr: '/duyurular', en: '/en/announcements' },
   map: { tr: '/harita', en: '/en/alumni-map' },
   contact: { tr: '/iletisim', en: '/en/contact' },
+  join: { tr: '/katil', en: '/en/join' },
   membership: { tr: '/uyelik', en: '/en/membership' },
   privacy: { tr: '/gizlilik-politikasi', en: '/en/privacy-policy' },
 } as const satisfies Record<string, Record<Lang, string>>;

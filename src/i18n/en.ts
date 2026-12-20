@@ -16,7 +16,6 @@ export const en: Dict = {
     announcements: 'Announcements',
     map: 'Alumni Map',
     contact: 'Contact',
-    faq: 'FAQ',
     join: 'Join',
     menuToggle: 'Toggle menu',
     language: 'Language',
@@ -92,7 +91,6 @@ export const en: Dict = {
     cta: {
       title: 'Join Us',
       text: "Let's build our future together.",
-      button: 'Become a Member',
     },
   },
 
@@ -374,6 +372,70 @@ export const en: Dict = {
       'You do not need to send the attached privacy notice; the wet-signed membership form is sufficient.',
       'Please keep the original of the signed document.',
     ],
+  },
+
+  join: {
+    hero: {
+      label: 'Join',
+      title: 'Join Us',
+      text: 'Become a member of our association, or apply to our Career Mentorship Programme as a mentor or a mentee.',
+    },
+    options: {
+      membership: {
+        title: 'Become a Member',
+        text: 'Join our association and become part of our alumni network.',
+        button: 'Go to Membership',
+      },
+      mentor: {
+        title: 'Become a Mentor',
+        text: 'Share your experience and guide our younger alumni on their career journey.',
+        button: 'Mentor Application',
+      },
+      mentee: {
+        title: 'Become a Mentee',
+        text: 'Get career support from experienced alumni in your field.',
+        button: 'Mentee Application',
+      },
+    },
+    form: {
+      titles: { mentor: 'Mentor Application Form', mentee: 'Mentee Application Form' },
+      subtitle: 'Career Mentorship Programme',
+      firstName: 'First Name',
+      lastName: 'Last Name',
+      phone: 'Phone',
+      phonePlaceholder: '+90 5XX XXX XX XX',
+      phoneInvalid: 'Please enter a valid phone number.',
+      email: 'E-mail',
+      emailPlaceholder: 'name@example.com',
+      gradYear: 'HKFL Graduation Year',
+      gradYearPlaceholder: 'Select',
+      university: 'University',
+      universityPlaceholder: 'Your university',
+      department: 'Department',
+      departmentPlaceholder: 'Your department',
+      lastQuestion: {
+        mentor: 'What can you offer the mentee you are matched with?',
+        mentee: 'What do you expect from the programme?',
+      },
+      lastQuestionPlaceholder: {
+        mentor: 'Your experience, areas of expertise and the support you can offer…',
+        mentee: 'Briefly describe the areas you would like support in…',
+      },
+      kvkkTitle: 'Personal Data Protection',
+      kvkkHint: 'Please read the Privacy Notice and Explicit Consent Statement before applying.',
+      kvkkShow: 'View Privacy Notice and Explicit Consent Statement',
+      kvkkHide: 'Hide Text',
+      consentNotice: 'I have read and understood the Career Mentorship Programme Privacy Notice (KVKK Aydınlatma Metni).',
+      consentExplicit: 'I have read the Explicit Consent Statement (Açık Rıza Beyanı) and give my explicit consent to the processing and sharing of my personal data as described in it.',
+      required: 'Required field',
+      submit: 'Submit',
+      sending: 'Sending...',
+      successTitle: 'Application received!',
+      successText: 'Thank you for your interest. We will contact you about the matching process.',
+      newApplication: 'New Application',
+      error: 'Your application could not be sent. Please try again later.',
+      langNote: 'The legally binding text below is in Turkish.',
+    },
   },
 
   privacy: {

@@ -8,6 +8,7 @@ import {
   Briefcase, GraduationCap, Heart,
 } from 'lucide-react';
 import AnimatedCounter from '@/components/AnimatedCounter';
+import JoinOptions from '@/components/JoinOptions';
 import { useLang } from '@/i18n/useLang';
 
 const containerVariants = {
@@ -194,13 +195,11 @@ export default function HomeClient() {
             <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
               {t.home.cta.title}
             </h2>
-            <p className="text-white/80 text-lg md:text-xl mb-8">
+            <p className="text-white/80 text-lg md:text-xl mb-12">
               {t.home.cta.text}
             </p>
-            <Link href={href('membership')} className="btn-outline">
-              {t.home.cta.button}
-            </Link>
           </motion.div>
+          <JoinOptions headingAs="h3" revealOnScroll />
         </div>
       </section>
     </>

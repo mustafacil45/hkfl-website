@@ -23,21 +23,14 @@ export default function Navbar() {
   }, []);
 
   const isActive = (key: NavKey) => pathname === href(key);
-  const joinActive = pathname === href('membership');
+  const joinActive = pathname === href('join');
 
-  // Sayfa bağlantıları + İletişim sayfasındaki SSS bölümüne giden çapa (İletişim'den önce).
   const navItems: { key: string; label: string; href: string; active: boolean }[] = NAV_KEYS.map((key) => ({
     key,
     label: t.nav[key],
     href: href(key),
     active: isActive(key),
   }));
-  navItems.splice(navItems.length - 1, 0, {
-    key: 'faq',
-    label: t.nav.faq,
-    href: `${href('contact')}#${t.faq.anchor}`,
-    active: false,
-  });
 
   return (
     <header
@@ -85,11 +78,11 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Sağ: üye ol + dil + mobil menü düğmesi */}
+        {/* Sağ: katıl + dil + mobil menü düğmesi */}
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Çok dar ekranlarda sığmaz; orada mobil menünün içinde gösterilir. */}
           <Link
-            href={href('membership')}
+            href={href('join')}
             aria-current={joinActive ? 'page' : undefined}
             className="hidden min-[350px]:inline-flex items-center justify-center rounded-md bg-[#0f2342] px-3 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#1d3557]"
           >
@@ -139,7 +132,7 @@ export default function Navbar() {
                 );
               })}
               <Link
-                href={href('membership')}
+                href={href('join')}
                 onClick={() => setMobileOpen(false)}
                 aria-current={joinActive ? 'page' : undefined}
                 className="min-[350px]:hidden mt-3 mb-1 inline-flex items-center justify-center rounded-md bg-[#0f2342] px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1d3557]"
