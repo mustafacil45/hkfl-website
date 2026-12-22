@@ -41,8 +41,8 @@ const emptyForm = {
   university: '',
   department: '',
   answer: '',
-  consentNotice: false,
-  consentExplicit: false,
+  /** Tek kutucuk: Aydınlatma Metni + Açık Rıza birlikte onaylanır. */
+  consent: false,
   /** Bot tuzağı: gizli alan; doluysa başvuru sunucuda reddedilir. */
   website: '',
 };
@@ -116,8 +116,9 @@ export default function KatilClient() {
           university: form.university.trim(),
           department: form.department.trim(),
           answer: form.answer.trim(),
-          consentNotice: form.consentNotice,
-          consentExplicit: form.consentExplicit,
+          // Sunucu iki onayı ayrı sütunlara yazıyor; tek kutucuk ikisini birden karşılar.
+          consentNotice: form.consent,
+          consentExplicit: form.consent,
           lang,
           website: form.website,
         }),
@@ -335,14 +336,9 @@ export default function KatilClient() {
                     </div>
 
                     <label className="flex items-start gap-3 text-sm text-gray-700 cursor-pointer">
-                      <input type="checkbox" name="consentNotice" required checked={form.consentNotice} onChange={handleChange}
+                      <input type="checkbox" name="consent" required checked={form.consent} onChange={handleChange}
                         className="mt-0.5 h-4 w-4 flex-shrink-0 accent-[#0f2342]" />
-                      <span>{f.consentNotice} {required}</span>
-                    </label>
-                    <label className="flex items-start gap-3 text-sm text-gray-700 cursor-pointer">
-                      <input type="checkbox" name="consentExplicit" required checked={form.consentExplicit} onChange={handleChange}
-                        className="mt-0.5 h-4 w-4 flex-shrink-0 accent-[#0f2342]" />
-                      <span>{f.consentExplicit} {required}</span>
+                      <span>{f.consent} {required}</span>
                     </label>
 
                     {status === 'error' && (
