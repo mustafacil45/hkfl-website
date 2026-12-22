@@ -73,7 +73,7 @@ function validate(body) {
   if (digits.length < 10 || digits.length > 15) return { error: 'Geçersiz telefon numarası.' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return { error: 'Geçersiz e-posta adresi.' };
   const year = Number(data.gradYear);
-  if (!Number.isInteger(year) || year < 1990 || year > new Date().getFullYear()) return { error: 'Geçersiz mezuniyet yılı.' };
+  if (!Number.isInteger(year) || year < 1999 || year > new Date().getFullYear()) return { error: 'Geçersiz mezuniyet yılı.' };
   if (body.consentNotice !== true || body.consentExplicit !== true) return { error: 'KVKK onayları eksik.' };
   return { type, data };
 }

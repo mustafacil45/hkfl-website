@@ -17,10 +17,10 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
  */
 const ENDPOINT = process.env.NEXT_PUBLIC_APPLICATION_ENDPOINT || APPLICATION_ENDPOINT;
 
-const FIRST_GRAD_YEAR = 1990;
+const FIRST_GRAD_YEAR = 1999;
 const gradYears = (() => {
   const years: number[] = [];
-  for (let y = new Date().getFullYear(); y >= FIRST_GRAD_YEAR; y--) years.push(y);
+  for (let y = FIRST_GRAD_YEAR; y <= new Date().getFullYear(); y++) years.push(y);
   return years;
 })();
 

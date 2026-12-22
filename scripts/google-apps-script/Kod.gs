@@ -134,7 +134,7 @@ function validate(b) {
   if (digits.length < 10 || digits.length > 15) return { error: 'Geçersiz telefon numarası.' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return { error: 'Geçersiz e-posta adresi.' };
   var year = Number(d.gradYear);
-  if (!(year >= 1990 && year <= new Date().getFullYear())) return { error: 'Geçersiz mezuniyet yılı.' };
+  if (!(year >= 1999 && year <= new Date().getFullYear())) return { error: 'Geçersiz mezuniyet yılı.' };
   if (b.consentNotice !== true || b.consentExplicit !== true) return { error: 'KVKK onayları eksik.' };
   return d;
 }
