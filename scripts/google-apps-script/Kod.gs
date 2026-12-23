@@ -25,9 +25,15 @@ var COLUMNS = {
   'Soyad': function (d) { return d.lastName; },
   'Telefon': function (d) { return d.phone; },
   'E-posta': function (d) { return d.email; },
+  'Yaşadığı Şehir': function (d) { return d.city; },
   'HKFL Mezuniyet Yılı': function (d) { return Number(d.gradYear); },
   'Üniversite': function (d) { return d.university; },
   'Bölüm': function (d) { return d.department; },
+  // Yalnızca menti.
+  'Sınıf': function (d) { return d.classYear; },
+  // Yalnızca mentör; LinkedIn isteğe bağlı.
+  'Sektör': function (d) { return d.sector; },
+  'LinkedIn': function (d) { return d.linkedin; },
   // Mentiler için programdan beklentileri, mentörler için mentiye katabilecekleri.
   'Beklenti / Katkı': function (d) { return d.answer; },
   // KVKK onaylarının kaydı.
@@ -108,7 +114,7 @@ function indexOfHeader(headers, name) {
  * sıfırını kaybetmez, "=…" ile başlayan girdiler formül olarak çalışmaz.
  */
 function cell(value) {
-  if (typeof value !== 'string') return value;
+  if (typeof value !== 'string' || value === '') return value;
   return "'" + value;
 }
 
@@ -116,20 +122,36 @@ function str(v, max) {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
 
+var CLASS_YEARS = ['Hazırlık', '1. Sınıf', '2. Sınıf', '3. Sınıf', '4. Sınıf', '5. Sınıf', '6. Sınıf', 'Mezun'];
+var LINKEDIN_RE = /^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/\S+$/i;
+
 function validate(b) {
   if (b.type !== 'mentor' && b.type !== 'mentee') return { error: 'Geçersiz başvuru türü.' };
+  var mentor = b.type === 'mentor';
   var d = {
     type: b.type,
     firstName: str(b.firstName, 60),
     lastName: str(b.lastName, 60),
     phone: str(b.phone, 20),
     email: str(b.email, 120),
+    city: str(b.city, 60),
     gradYear: str(String(b.gradYear || ''), 4),
     university: str(b.university, 120),
     department: str(b.department, 120),
     answer: str(b.answer, 2000),
   };
+  if (mentor) d.sector = str(b.sector, 120);
+  else d.classYear = str(b.classYear, 20);
   for (var k in d) if (!d[k]) return { error: 'Eksik alan: ' + k };
+  if (mentor) {
+    d.linkedin = str(b.linkedin, 200);
+    if (d.linkedin && !LINKEDIN_RE.test(d.linkedin)) return { error: 'Geçersiz LinkedIn adresi.' };
+    d.classYear = '';
+  } else {
+    if (CLASS_YEARS.indexOf(d.classYear) === -1) return { error: 'Geçersiz sınıf.' };
+    d.sector = '';
+    d.linkedin = '';
+  }
   var digits = d.phone.replace(/\D/g, '');
   if (digits.length < 10 || digits.length > 15) return { error: 'Geçersiz telefon numarası.' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return { error: 'Geçersiz e-posta adresi.' };

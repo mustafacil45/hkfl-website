@@ -29,6 +29,9 @@ const MAX_BODY = 20_000;
 // Google Sheets'teki "HKMED Kariyer Mentörlüğü Başvuruları" tablosuyla aynı yapı.
 const SHEET = 'Başvurular';
 const TYPE_LABEL = { mentor: 'Mentör', mentee: 'Menti' };
+const CLASS_YEARS = ['Hazırlık', '1. Sınıf', '2. Sınıf', '3. Sınıf', '4. Sınıf', '5. Sınıf', '6. Sınıf', 'Mezun'];
+const LINKEDIN_RE = /^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/\S+$/i;
+
 const COLUMNS = [
   { header: 'Zaman Damgası', key: 'date', width: 20 },
   { header: 'Mentör/Menti', key: 'type', width: 14 },
@@ -36,9 +39,13 @@ const COLUMNS = [
   { header: 'Soyad', key: 'lastName', width: 16 },
   { header: 'Telefon', key: 'phone', width: 18 },
   { header: 'E-posta', key: 'email', width: 28 },
+  { header: 'Yaşadığı Şehir', key: 'city', width: 16 },
   { header: 'HKFL Mezuniyet Yılı', key: 'gradYear', width: 20 },
   { header: 'Üniversite', key: 'university', width: 30 },
   { header: 'Bölüm', key: 'department', width: 28 },
+  { header: 'Sınıf', key: 'classYear', width: 12 },
+  { header: 'Sektör', key: 'sector', width: 22 },
+  { header: 'LinkedIn', key: 'linkedin', width: 32 },
   { header: 'Beklenti / Katkı', key: 'answer', width: 60 },
   { header: 'Aydınlatma Metni', key: 'consentNotice', width: 17 },
   { header: 'Açık Rıza', key: 'consentExplicit', width: 12 },
@@ -63,12 +70,21 @@ function validate(body) {
     lastName: str(body.lastName, 60),
     phone: str(body.phone, 20),
     email: str(body.email, 120),
+    city: str(body.city, 60),
     gradYear: str(String(body.gradYear ?? ''), 4),
     university: str(body.university, 120),
     department: str(body.department, 120),
     answer: str(body.answer, 2000),
   };
+  if (type === 'mentor') data.sector = str(body.sector, 120);
+  else data.classYear = str(body.classYear, 20);
   for (const [k, v] of Object.entries(data)) if (!v) return { error: `Eksik alan: ${k}` };
+  if (type === 'mentor') {
+    data.linkedin = str(body.linkedin, 200);
+    if (data.linkedin && !LINKEDIN_RE.test(data.linkedin)) return { error: 'Geçersiz LinkedIn adresi.' };
+  } else if (!CLASS_YEARS.includes(data.classYear)) {
+    return { error: 'Geçersiz sınıf.' };
+  }
   const digits = data.phone.replace(/\D/g, '');
   if (digits.length < 10 || digits.length > 15) return { error: 'Geçersiz telefon numarası.' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return { error: 'Geçersiz e-posta adresi.' };
@@ -106,6 +122,10 @@ function appendRow(type, data) {
       lastName: data.lastName,
       phone: data.phone,
       email: data.email,
+      city: data.city,
+      classYear: data.classYear ?? '',
+      sector: data.sector ?? '',
+      linkedin: data.linkedin ?? '',
       gradYear: Number(data.gradYear),
       university: data.university,
       department: data.department,

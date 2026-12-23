@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { UserPlus, Send, CheckCircle, AlertCircle, ShieldCheck, ChevronDown } from 'lucide-react';
+import { UserPlus, Send, CheckCircle, AlertCircle, ShieldCheck, ChevronDown, CircleHelp } from 'lucide-react';
 import JoinOptions, { appTypeHash, type AppType } from '@/components/JoinOptions';
 import { useLang } from '@/i18n/useLang';
 import { kvkkAydinlatma, kvkkAcikRiza } from '@/i18n/kvkkMentorluk';
@@ -24,6 +24,12 @@ const gradYears = (() => {
   return years;
 })();
 
+/**
+ * Menti sınıf seçenekleri. Tabloya bu Türkçe değerler yazılır; ekranda dile göre
+ * t.join.form.classYearOptions'daki aynı sıradaki etiket gösterilir.
+ */
+const CLASS_YEARS = ['Hazırlık', '1. Sınıf', '2. Sınıf', '3. Sınıf', '4. Sınıf', '5. Sınıf', '6. Sınıf', 'Mezun'];
+
 /** /katil#mentor veya /katil#menti ile doğrudan ilgili forma gelinebilir. */
 const subscribeHash = (cb: () => void) => {
   window.addEventListener('hashchange', cb);
@@ -40,6 +46,13 @@ const emptyForm = {
   gradYear: '',
   university: '',
   department: '',
+  city: '',
+  /** Yalnızca menti. */
+  classYear: '',
+  /** Yalnızca mentör. */
+  sector: '',
+  /** Yalnızca mentör, isteğe bağlı. */
+  linkedin: '',
   answer: '',
   /** Tek kutucuk: Aydınlatma Metni + Açık Rıza birlikte onaylanır. */
   consent: false,
@@ -53,6 +66,71 @@ const isValidPhone = (value: string) => {
   return digits.length >= 10 && digits.length <= 15;
 };
 
+/** Boş bırakılabilir; doluysa linkedin.com/... biçiminde olmalı. */
+const isValidLinkedin = (value: string) => {
+  const v = value.trim();
+  return !v || /^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/\S+$/i.test(v);
+};
+
+/** Program hakkında açılır kapanır bilgi kutuları (SSS görünümünde). */
+function ProgramInfo() {
+  const { t } = useLang();
+  const p = t.join.program;
+  const [open, setOpen] = useState<number | null>(null);
+
+  return (
+    <div className="max-w-3xl mx-auto mt-14">
+      <div className="text-center mb-5">
+        <h2 className="section-label">
+          <CircleHelp size={14} />
+          {p.title}
+        </h2>
+      </div>
+      <div className="flex flex-col gap-3">
+        {p.items.map((item, i) => {
+          const expanded = open === i;
+          return (
+            <div key={item.q} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+              <button
+                type="button"
+                id={`program-btn-${i}`}
+                aria-expanded={expanded}
+                aria-controls={`program-panel-${i}`}
+                onClick={() => setOpen(expanded ? null : i)}
+                className="w-full flex items-center justify-between gap-4 p-5 text-left cursor-pointer"
+              >
+                <span className="font-semibold text-gray-900">{item.q}</span>
+                <ChevronDown
+                  size={20}
+                  className={`flex-shrink-0 text-[#0f2342] transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {expanded && (
+                  <motion.div
+                    id={`program-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`program-btn-${i}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="overflow-hidden"
+                  >
+                    <ol className="list-decimal pl-10 pr-5 pb-5 space-y-2 text-gray-600 text-sm md:text-base leading-relaxed marker:font-semibold marker:text-[#0f2342]">
+                      {item.a.map((line) => <li key={line}>{line}</li>)}
+                    </ol>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function KatilClient() {
   const { t, lang } = useLang();
   const j = t.join;
@@ -65,6 +143,7 @@ export default function KatilClient() {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>('idle');
   const [phoneError, setPhoneError] = useState(false);
+  const [linkedinError, setLinkedinError] = useState(false);
   const [kvkkOpen, setKvkkOpen] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
@@ -78,6 +157,7 @@ export default function KatilClient() {
       setForm(emptyForm);
       setStatus('idle');
       setPhoneError(false);
+      setLinkedinError(false);
       setKvkkOpen(false);
     }
     setPicked(next);
@@ -91,13 +171,18 @@ export default function KatilClient() {
     const checked = (e.target as HTMLInputElement).checked;
     setForm((prev) => ({ ...prev, [name]: e.target.type === 'checkbox' ? checked : value }));
     if (name === 'phone') setPhoneError(false);
+    if (name === 'linkedin') setLinkedinError(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!type) return;
-    if (!isValidPhone(form.phone)) {
-      setPhoneError(true);
+    const phoneOk = isValidPhone(form.phone);
+    const linkedinOk = type !== 'mentor' || isValidLinkedin(form.linkedin);
+    setPhoneError(!phoneOk);
+    setLinkedinError(!linkedinOk);
+    if (!phoneOk || !linkedinOk) {
+      document.getElementById(phoneOk ? 'linkedin' : 'phone')?.focus();
       return;
     }
     setStatus('sending');
@@ -115,6 +200,10 @@ export default function KatilClient() {
           gradYear: form.gradYear,
           university: form.university.trim(),
           department: form.department.trim(),
+          city: form.city.trim(),
+          classYear: type === 'mentee' ? form.classYear : '',
+          sector: type === 'mentor' ? form.sector.trim() : '',
+          linkedin: type === 'mentor' ? form.linkedin.trim() : '',
           answer: form.answer.trim(),
           // Sunucu iki onayı ayrı sütunlara yazıyor; tek kutucuk ikisini birden karşılar.
           consentNotice: form.consent,
@@ -162,6 +251,7 @@ export default function KatilClient() {
       <section className="section-padding" style={{ paddingBottom: type ? '2rem' : undefined }}>
         <div className="container-custom">
           <JoinOptions onSelect={choose} selected={type} />
+          <ProgramInfo />
         </div>
       </section>
 
@@ -242,7 +332,7 @@ export default function KatilClient() {
                       </div>
                     </div>
 
-                    <div className="grid sm:grid-cols-3 gap-4">
+                    <div className="grid sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="gradYear" className="block text-sm font-medium text-gray-700 mb-1.5">
                           {f.gradYear} {required}
@@ -254,6 +344,16 @@ export default function KatilClient() {
                           ))}
                         </select>
                       </div>
+                      <div>
+                        <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-1.5">
+                          {f.city} {required}
+                        </label>
+                        <input id="city" name="city" type="text" required maxLength={60} autoComplete="address-level2"
+                          value={form.city} onChange={handleChange} placeholder={f.cityPlaceholder} className="form-input" />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="university" className="block text-sm font-medium text-gray-700 mb-1.5">
                           {f.university} {required}
@@ -269,6 +369,44 @@ export default function KatilClient() {
                           value={form.department} onChange={handleChange} placeholder={f.departmentPlaceholder} className="form-input" />
                       </div>
                     </div>
+
+                    {type === 'mentee' ? (
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="classYear" className="block text-sm font-medium text-gray-700 mb-1.5">
+                            {f.classYear} {required}
+                          </label>
+                          <select id="classYear" name="classYear" required value={form.classYear} onChange={handleChange} className="form-input">
+                            <option value="">{f.classYearPlaceholder}</option>
+                            {CLASS_YEARS.map((value, i) => (
+                              <option key={value} value={value}>{f.classYearOptions[i]}</option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="sector" className="block text-sm font-medium text-gray-700 mb-1.5">
+                            {f.sector} {required}
+                          </label>
+                          <input id="sector" name="sector" type="text" required maxLength={120}
+                            value={form.sector} onChange={handleChange} placeholder={f.sectorPlaceholder} className="form-input" />
+                        </div>
+                        <div>
+                          <label htmlFor="linkedin" className="block text-sm font-medium text-gray-700 mb-1.5">
+                            {f.linkedin} <span className="font-normal text-gray-400">{f.optional}</span>
+                          </label>
+                          <input id="linkedin" name="linkedin" type="text" maxLength={200} inputMode="url" autoComplete="url"
+                            value={form.linkedin} onChange={handleChange} placeholder={f.linkedinPlaceholder}
+                            aria-invalid={linkedinError} aria-describedby={linkedinError ? 'linkedin-error' : undefined}
+                            className="form-input" style={linkedinError ? { borderColor: '#dc2626' } : undefined} />
+                          {linkedinError && (
+                            <p id="linkedin-error" className="text-red-600 text-xs mt-1.5">{f.linkedinInvalid}</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
 
                     <div>
                       <label htmlFor="answer" className="block text-sm font-medium text-gray-700 mb-1.5">
@@ -327,7 +465,12 @@ export default function KatilClient() {
                             {s.after?.map((p) => <p key={p}>{p}</p>)}
                           </div>
                         ))}
-                        <p className="font-semibold">{kvkkAydinlatma.signature}</p>
+                        <div>
+                          <p className="font-semibold">{kvkkAydinlatma.signature}</p>
+                          {kvkkAydinlatma.contact.map((c) => (
+                            <p key={c.term}><strong>{c.term}</strong> {c.text}</p>
+                          ))}
+                        </div>
                         <hr className="border-gray-200 !my-5" />
                         <h3 className="text-center font-bold text-gray-900">{kvkkAcikRiza.heading}</h3>
                         {kvkkAcikRiza.paragraphs.map((p) => <p key={p}>{p}</p>)}

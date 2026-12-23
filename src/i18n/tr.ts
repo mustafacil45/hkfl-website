@@ -418,6 +418,29 @@ export const tr = {
         button: 'Menti Başvurusu',
       },
     },
+    program: {
+      title: 'Kariyer Mentörlüğü Programı',
+      items: [
+        {
+          q: 'Kariyer Mentörlüğü Programı nedir?',
+          a: [
+            'Kariyer Mentörlüğü Programı, Halil Kale Fen Lisesi mezunlarını mentör ve menti olarak bir araya getiren, ücretsiz ve gönüllülük esasına dayalı bir programdır. Program, mezunlar arasındaki iletişimi güçlendirmeyi, farklı dönemlerden mezunların etkileşimini artırmayı ve kalıcı bir dayanışma ağı oluşturmayı amaçlar.',
+            'Eşleştirmede mentinin çalışmak istediği alan ile mentörün çalıştığı sektör esas alınır. Böylece her menti, hedeflediği alanda deneyim kazanmış bir mezunla tanışır.',
+            'Görüşmelerde bölüm ve uzmanlık seçimi, staj, ilk iş, yüksek lisans ve kariyer planlaması gibi konularda deneyim paylaşılır.',
+          ],
+        },
+        {
+          q: 'Kurallar',
+          a: [
+            'Program yalnızca Halil Kale Fen Lisesi mezunlarına açıktır.',
+            'Program 1 yıllık dönemler hâlinde yürür. Katılımcılar bu süre boyunca en az 5 görüşme yapmayı kabul eder.',
+            'Katılım ücretsizdir ve gönüllülük esasına dayanır. Mentör hiçbir karşılık talep etmez.',
+            'İlk görüşme, eşleşmeden sonraki 1 ay içinde yapılır. Bu görüşmede taraflar hedefi, görüşme sıklığını ve iletişim kanalını birlikte belirler.',
+            'Programdan ayrılma veya mentör/menti değişikliği gibi talepleriniz için bize ulaşabilirsiniz.',
+          ],
+        },
+      ],
+    },
     form: {
       titles: { mentor: 'Mentör Başvuru Formu', mentee: 'Menti Başvuru Formu' },
       subtitle: 'Kariyer Mentörlüğü Programı',
@@ -434,6 +457,18 @@ export const tr = {
       universityPlaceholder: 'Üniversiteniz',
       department: 'Bölüm',
       departmentPlaceholder: 'Bölümünüz',
+      city: 'Yaşadığınız Şehir',
+      cityPlaceholder: 'Örn. İzmir',
+      classYear: 'Sınıf',
+      classYearPlaceholder: 'Seçiniz',
+      /** Sıra KatilClient'taki CLASS_YEARS ile aynı olmalı. */
+      classYearOptions: ['Hazırlık', '1. Sınıf', '2. Sınıf', '3. Sınıf', '4. Sınıf', '5. Sınıf', '6. Sınıf', 'Mezun'],
+      sector: 'Çalıştığınız Sektör',
+      sectorPlaceholder: 'Örn. Yazılım, Sağlık, Finans',
+      linkedin: 'LinkedIn Profil Adresi',
+      optional: '(isteğe bağlı)',
+      linkedinPlaceholder: 'linkedin.com/in/kullaniciadi',
+      linkedinInvalid: 'Lütfen geçerli bir LinkedIn profil adresi girin.',
       lastQuestion: {
         mentor: 'Eşleştiğiniz mentiye neler katabilirsiniz?',
         mentee: 'Programdan beklentileriniz nelerdir?',

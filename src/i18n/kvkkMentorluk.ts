@@ -1,7 +1,7 @@
 /**
  * Kariyer Mentörlüğü Programı — KVKK Aydınlatma Metni ve Açık Rıza Beyanı.
  * Hukuki metin olduğu için yalnızca Türkçe tutulur ve her iki dilde de bu
- * hâliyle gösterilir. Kaynak: HKMED_KVKK_Kariyer_Mentorlugu_Aydinlatma_Metni_ve_Acik_Riza.pdf
+ * hâliyle gösterilir. Kaynak: HKMED_KVKK_Kariyer_Mentorlugu_Aydinlatma_Metni_ve_Acik_Riza_3.pdf (son hâli)
  * Metinde değişiklik yalnızca dernek onayıyla yapılmalıdır.
  */
 
@@ -16,12 +16,13 @@ export interface KvkkSection {
 
 export const kvkkAydinlatma = {
   heading: [
-    'HALİL KALE FEN LİSESİ MEZUNLARI DERNEĞİ',
+    'HALİL KALE FEN LİSESİ MEZUNLAR DERNEĞİ',
     'KARİYER MENTÖRLÜĞÜ PROGRAMI',
     'KİŞİSEL VERİLERİN KORUNMASI AYDINLATMA METNİ',
+    '(“Aydınlatma Metni”)',
   ],
   intro:
-    'Halil Kale Fen Lisesi Mezunları Derneği (“Dernek”) olarak, veri sorumlusu sıfatıyla, kişisel verilerinizin güvenliğine önem veriyoruz. 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, Dernek tarafından yürütülen Kariyer Mentörlüğü Programı (“Program”) kapsamında mentör veya menti olarak katılım sağlayan kişilerin kişisel verilerinin hangi amaçlarla işlendiğine, kimlere aktarılabileceğine ve kişisel verilerinize ilişkin haklarınıza dair açıklamaları işbu Aydınlatma Metni’nde bulabilirsiniz.',
+    'Halil Kale Fen Lisesi Mezunlar Derneği (“Dernek”) olarak, veri sorumlusu sıfatıyla, kişisel verilerinizin güvenliğine önem veriyoruz. 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, Dernek tarafından yürütülen Kariyer Mentörlüğü Programı (“Program”) kapsamında mentör veya menti olarak katılım sağlayan kişilerin kişisel verilerinin hangi amaçlarla işlendiğine, kimlere aktarılabileceğine ve kişisel verilerinize ilişkin haklarınıza dair açıklamaları işbu Aydınlatma Metni’nde bulabilirsiniz.',
   sections: [
     {
       title: '1. İşlenen Kişisel Veriler ve Toplanma Yöntemi',
@@ -30,11 +31,13 @@ export const kvkkAydinlatma = {
       ],
       list: [
         { term: 'Kimlik bilgisi:', text: 'Ad soyad.' },
-        { term: 'İletişim bilgileri:', text: 'Telefon numarası, e-posta adresi.' },
-        { term: 'Eğitim bilgileri:', text: 'Öğrenim görülen veya mezun olunan üniversite ve bölüm bilgisi.' },
+        { term: 'İletişim bilgileri:', text: 'Telefon numarası, e-posta adresi, yaşanılan şehir bilgisi.' },
+        { term: 'Eğitim bilgileri:', text: 'Öğrenim görülen veya mezun olunan üniversite ve bölüm bilgisi; menti olarak başvuranlar için ayrıca sınıf bilgisi (hazırlık, 1, 2, 3, 4, 5, 6. sınıf veya mezun).' },
+        { term: 'Mesleki bilgi:', text: 'Mentör olarak başvuranlar için çalışılan sektör bilgisi.' },
+        { term: 'Profil bilgisi:', text: 'Mentör olarak başvuranlar için, isteğe bağlı olarak, LinkedIn profil adresi.' },
       ],
       after: [
-        'Program kapsamında yukarıda sayılanlar dışında herhangi bir kişisel veri ve özel nitelikli kişisel veri talep edilmemektedir.',
+        'LinkedIn profil adresinin paylaşılması isteğe bağlıdır; paylaşılmaması başvurunuzun değerlendirilmesini etkilemez. Program kapsamında yukarıda sayılanlar dışında herhangi bir kişisel veri ve özel nitelikli kişisel veri talep edilmemektedir.',
       ],
     },
     {
@@ -42,7 +45,7 @@ export const kvkkAydinlatma = {
       paragraphs: ['Kişisel verileriniz Dernek tarafından aşağıdaki amaçlarla işlenmektedir:'],
       list: [
         { text: 'Program’a katılım başvurunuzun alınması ve değerlendirilmesi,' },
-        { text: 'Üniversite ve bölüm bilgileriniz dikkate alınarak mentör ve menti eşleştirmesinin yapılması,' },
+        { text: 'Üniversite, bölüm, sınıf, sektör ve yaşanılan şehir bilgileriniz dikkate alınarak mentör ve menti eşleştirmesinin yapılması,' },
         { text: 'Eşleştirilen mentör ve menti arasındaki iletişimin sağlanması,' },
         { text: 'Program kapsamındaki görüşme, toplantı ve etkinliklerin planlanması ve organizasyonu,' },
         { text: 'Program’a ilişkin bilgilendirme ve duyuruların yapılması,' },
@@ -61,7 +64,7 @@ export const kvkkAydinlatma = {
       paragraphs: [
         'Yukarıda belirtilen kişisel verileriniz, mentör ve menti eşleştirmesinin yapılması ve eşleştirilen taraflar arasındaki iletişimin sağlanması amacıyla, Program kapsamında eşleştirildiğiniz mentör veya menti ile paylaşılabilmektedir.',
         'Yukarıda belirtilen kişisel verileriniz, faaliyetlerin yürürlükteki mevzuata uygun yürütülmesi, hukuken yetkili kurum ve kuruluşlara bilgi verilmesi, hukuk işlerinin takibi ve gereken durumlarda savunma hakkımızın kullanılması amaçlarıyla mahkemeler ve icra daireleri dahil hukuken yetkili kamu kurum ve kuruluşlarına ve hukuken yetkili özel kişilere aktarılabilmektedir.',
-        'Yukarıda belirtilen kişisel verileriniz, Program’ın yürütülebilmesi için saklama faaliyetlerinin yürütülmesi ve teknik altyapı hizmeti alınması amaçlarıyla bu alanlarda faaliyet gösteren altyapı sağlayıcısı tedarikçilerimize aktarılabilmektedir.',
+        'Yukarıda belirtilen kişisel verileriniz, Program’ın yürütülebilmesi için saklama faaliyetlerinin yürütülmesi ve teknik altyapı hizmeti alınması amaçlarıyla bu alanlarda faaliyet gösteren altyapı sağlayıcısı tedarikçilerimize aktarılabilmektedir. Program başvuru formu, Google LLC tarafından sunulan Google Forms hizmeti üzerinden toplanmakta olup başvuru verileriniz bu hizmetin yurt dışında bulunan sunucularında saklanmaktadır. Bu aktarım, KVKK m. 9’da öngörülen uygun güvenceler sağlanarak gerçekleştirilmektedir.',
       ],
     },
     {
@@ -82,14 +85,18 @@ export const kvkkAydinlatma = {
       ],
     },
   ] as KvkkSection[],
-  signature: 'Halil Kale Fen Lisesi Mezunları Derneği',
+  signature: 'Halil Kale Fen Lisesi Mezunlar Derneği',
+  contact: [
+    { term: 'Adres:', text: 'Avşar Mah. Avşar Cad. No: 1382/1 Turgutlu / Manisa' },
+    { term: 'UETS adresi:', text: '25878-44563-74728' },
+  ],
 };
 
 export const kvkkAcikRiza = {
   heading: 'AÇIK RIZA BEYANI',
   paragraphs: [
-    'Halil Kale Fen Lisesi Mezunları Derneği tarafından tarafıma sunulan Kariyer Mentörlüğü Programı Kişisel Verilerin Korunması Aydınlatma Metni’ni okudum ve anladım.',
-    'Bu kapsamda; ad soyad, telefon numarası, e-posta adresi, üniversite ve bölüm bilgilerimin, mentör ve menti eşleştirmesinin yapılması ve eşleştirilen taraflar arasındaki iletişimin sağlanması amacıyla Program kapsamında eşleştirildiğim mentör veya menti ile paylaşılmasına ve Program’a ilişkin bilgilendirme ve duyuruların telefon ve e-posta yoluyla tarafıma iletilmesine, herhangi bir baskı altında kalmaksızın özgür irademle açık rıza veriyorum.',
+    'Halil Kale Fen Lisesi Mezunlar Derneği tarafından tarafıma sunulan Kariyer Mentörlüğü Programı Kişisel Verilerin Korunması Aydınlatma Metni’ni okudum ve anladım.',
+    'Bu kapsamda; ad soyad, telefon numarası, e-posta adresi, yaşadığım şehir, üniversite, bölüm ve (menti olarak katılıyorsam) sınıf bilgilerimin; mentör olarak katılıyorsam ayrıca çalıştığım sektör ve paylaşmışsam LinkedIn profil adresimin, mentör ve menti eşleştirmesinin yapılması ve eşleştirilen taraflar arasındaki iletişimin sağlanması amacıyla Program kapsamında eşleştirildiğim mentör veya menti ile paylaşılmasına ve Program’a ilişkin bilgilendirme ve duyuruların telefon ve e-posta yoluyla tarafıma iletilmesine, herhangi bir baskı altında kalmaksızın özgür irademle açık rıza veriyorum.',
     'Açık rızamı dilediğim zaman, Aydınlatma Metni’nde belirtilen başvuru yöntemleriyle geri alabileceğimi; geri almanın, geri alma tarihinden önce gerçekleştirilen işlemleri etkilemeyeceğini biliyorum.',
   ],
 };

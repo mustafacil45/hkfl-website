@@ -397,6 +397,29 @@ export const en: Dict = {
         button: 'Mentee Application',
       },
     },
+    program: {
+      title: 'Career Mentorship Programme',
+      items: [
+        {
+          q: 'What is the Career Mentorship Programme?',
+          a: [
+            'The Career Mentorship Programme is a free, volunteer-based programme that brings Halil Kale Science High School graduates together as mentors and mentees. It aims to strengthen communication among graduates, increase interaction between graduates of different years and build a lasting network of solidarity.',
+            'Matching is based on the field the mentee wants to work in and the sector the mentor works in, so that every mentee meets a graduate with experience in their target field.',
+            'In the meetings, experience is shared on topics such as choosing a major and specialisation, internships, first jobs, graduate studies and career planning.',
+          ],
+        },
+        {
+          q: 'Rules',
+          a: [
+            'The programme is open only to Halil Kale Science High School graduates.',
+            'The programme runs in one-year terms. Participants agree to hold at least 5 meetings during this period.',
+            'Participation is free and voluntary. Mentors ask for nothing in return.',
+            'The first meeting takes place within 1 month of matching. In this meeting, both sides agree on goals, meeting frequency and the communication channel.',
+            'You can contact us for requests such as leaving the programme or changing your mentor/mentee.',
+          ],
+        },
+      ],
+    },
     form: {
       titles: { mentor: 'Mentor Application Form', mentee: 'Mentee Application Form' },
       subtitle: 'Career Mentorship Programme',
@@ -413,6 +436,17 @@ export const en: Dict = {
       universityPlaceholder: 'Your university',
       department: 'Department',
       departmentPlaceholder: 'Your department',
+      city: 'City of Residence',
+      cityPlaceholder: 'e.g. Izmir',
+      classYear: 'Year of Study',
+      classYearPlaceholder: 'Select',
+      classYearOptions: ['Preparatory', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Graduate'],
+      sector: 'Sector You Work In',
+      sectorPlaceholder: 'e.g. Software, Healthcare, Finance',
+      linkedin: 'LinkedIn Profile URL',
+      optional: '(optional)',
+      linkedinPlaceholder: 'linkedin.com/in/username',
+      linkedinInvalid: 'Please enter a valid LinkedIn profile URL.',
       lastQuestion: {
         mentor: 'What can you offer the mentee you are matched with?',
         mentee: 'What do you expect from the programme?',
